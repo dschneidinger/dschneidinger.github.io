@@ -1,0 +1,207 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Every save in the editor is a commit to main, which triggers the GitHub Pages deploy.
+# Fields mirror the schemas in src/content.config.ts; keep the two in step.
+
+media:
+  input: public/images
+  output: /images
+
+settings:
+  content:
+    # Keep any front matter keys not described below instead of dropping them on save.
+    merge: true
+
+content:
+  - name: essays
+    label: Essays
+    icon: pen-line
+    type: collection
+    path: src/content/essays
+    filename: "{primary}.md"
+    create:
+      label: New essay
+    view:
+      fields: [title, pubDate, draft]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        description: One or two sentences shown in listings and link previews.
+        type: text
+        required: true
+      - name: pubDate
+        label: Published
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updatedDate
+        label: Updated
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: draft
+        label: Draft
+        description: Drafts show in `astro dev` but not on the live site. Turn off to publish.
+        type: boolean
+        default: true
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: notes
+    label: Notes
+    icon: notebook-pen
+    type: collection
+    path: src/content/notes
+    filename: "{primary}.md"
+    create:
+      label: New note
+    view:
+      fields: [title, maturity, updated, draft]
+      default:
+        sort: updated
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: started
+        label: Started
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: Last updated
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: maturity
+        label: Maturity
+        type: select
+        default: seedling
+        options:
+          values: [seedling, growing, evergreen]
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: draft
+        label: Draft
+        description: Drafts show in `astro dev` but not on the live site. Turn off to publish.
+        type: boolean
+        default: true
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    icon: flask-conical
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    create:
+      label: New project
+    view:
+      fields: [title, url, draft]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: url
+        label: URL
+        description: Where the project lives, e.g. https://dschneidinger.github.io/wavedle/
+        type: string
+        required: true
+      - name: repo
+        label: Repository URL
+        type: string
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: site-group
+    label: Site
+    icon: settings
+    type: group
+    items:
+      - name: pages
+        label: Pages
+        type: collection
+        path: src/content/pages
+        subfolders: false
+        # These pages are fixed by src/pages/*.astro; adding or deleting files here does nothing useful.
+        operations: false
+        view:
+          fields: [title]
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            description: Leave empty on Home to use the site description.
+            type: text
+          - name: body
+            label: Body
+            type: rich-text
+
+      - name: settings
+        label: Site settings
+        type: file
+        path: src/content/site.md
+        fields:
+          - name: title
+            label: Site title
+            type: string
+            required: true
+          - name: description
+            label: Site description
+            type: text
+            required: true
+          - name: author
+            label: Author
+            type: string
+            required: true
+          - name: nav
+            label: Top navigation
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string, required: true }
+              - { name: href, label: Link, type: string, required: true }
+          - name: links
+            label: Footer links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string, required: true }
+              - { name: href, label: Link, type: string, required: true }

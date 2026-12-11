@@ -4,6 +4,14 @@ import { z } from 'astro/zod';
 
 const tags = z.array(z.string()).default([]);
 
+/**
+ * Optional fields left blank in Pages CMS can be saved as `''` or `null`;
+ * treat both as absent so they don't become an empty meta description,
+ * a 1970 date, or a failed URL check.
+ */
+const blank = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((v) => (v === '' || v === null ? undefined : v), schema.optional());
+
 /** Dated long-form writing. Ordered by publication date. */
 const essays = defineCollection({
   loader: glob({ base: './src/content/essays', pattern: '**/*.{md,mdx}' }),
@@ -11,7 +19,7 @@ const essays = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
+    updatedDate: blank(z.coerce.date()),
     tags,
     draft: z.boolean().default(false),
   }),
@@ -22,7 +30,7 @@ const notes = defineCollection({
   loader: glob({ base: './src/content/notes', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
-    description: z.string().optional(),
+    description: blank(z.string()),
     started: z.coerce.date(),
     updated: z.coerce.date(),
     maturity: z.enum(['seedling', 'growing', 'evergreen']).default('seedling'),
@@ -38,7 +46,7 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     url: z.url(),
-    repo: z.url().optional(),
+    repo: blank(z.url()),
     draft: z.boolean().default(false),
   }),
 });
@@ -50,7 +58,7 @@ const pages = defineCollection({
   loader: glob({ base: './src/content/pages', pattern: '*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
-    description: z.string().optional(),
+    description: blank(z.string()),
   }),
 });
 
