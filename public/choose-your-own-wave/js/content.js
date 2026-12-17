@@ -305,7 +305,7 @@
         String.raw`Combine (using $\mathbf k\cdot\mathbf E_1=0$): $\;(\omega^2-c^2k^2)\mathbf E_1=\omega_{pe}^2\mathbf E_1$`
       ],
       result: String.raw`\omega^2=\omega_{pe}^2+c^2k^2`,
-      owNote: String.raw`<b class="wave">WAVE.</b> $v_g=c^2k/\omega<c$ and $v_\phi>c$, with $v_\phi v_g=c^2$. Compare Bohm–Gross: it has the same shape with $3KT_e/m\to c^2$. At the bottom of the curve ($k\to0$) the wave sits at $\omega_{pe}$ with $v_g=0$: the cutoff is where it turns into the plasma oscillation.`,
+      owNote: String.raw`<b class="wave">WAVE.</b> $v_g=c^2k/\omega&lt;c$ and $v_\phi&gt;c$, with $v_\phi v_g=c^2$. Compare Bohm–Gross: it has the same shape with $3KT_e/m\to c^2$. At the bottom of the curve ($k\to0$) the wave sits at $\omega_{pe}$ with $v_g=0$: the cutoff is where it turns into the plasma oscillation.`,
       picture: String.raw`For $\omega<\omega_{pe}$, $k$ is imaginary and the wave can't propagate; it reflects. That's why the ionosphere bounces AM and shortwave radio back to Earth, and why microwave interferometers can measure plasma density.`,
       disp: {
         xLabel: 'k c / ω_pe', yLabel: 'ω / ω_pe', kMax: 3, wMax: 3.4, vUnit: 'c',
